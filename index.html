@@ -268,9 +268,44 @@
   </div>
 </div>
 
+<!-- ==================================================== PROJECTS ====== -->
+<!-- The projects gallery, and it carries id="projects" because the nav, the
+     drawer, two buttons and the footer all point at that. The walls are
+     dealt as a deck: each screen of scroll brings the next one up from below,
+     leaning towards you and out of focus, and it flattens and sharpens as it
+     lands while the ones beneath sink back and dim. The first eight are
+     dealt here; all nineteen are on /designs/, which is where the button
+     after the deck goes - nineteen screens of scrolling in the middle of the
+     homepage would bury everything below it. Dealt from PROJECTS by main.js;
+     the button set into each card's corner opens its specification. -->
+<section class="section deck-band" id="projects">
+  <div class="shell">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow" data-reveal>Through The Glass</p>
+        <h2 class="h1 mt-6 reveal-words" data-reveal="fade">Walk the wall</h2>
+      </div>
+      <div class="section-head__aside">
+        <p class="lede" data-reveal>
+          Keep scrolling and each wall is dealt onto the last. Open any one
+          from its corner for the full specification.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="deck" id="deck" role="region" aria-label="Completed walls">
+    <div class="deck__stage"></div>
+  </div>
+
+  <div class="shell deck__more" data-reveal>
+    <a class="btn btn--outline" href="/designs/"><span>See all our designs</span></a>
+  </div>
+</section>
+
 <!-- ================================================= INSTALLATIONS ==== -->
-<!-- Photographs of finished jobs, taken on site. They sit above the design
-     gallery so the first work a visitor sees is work that was built. -->
+<!-- Photographs of finished jobs, taken on site. They follow the projects
+     deck, which opens the page straight after the hero. -->
 <section class="section bg-white" id="installations">
   <div class="shell">
     <div class="section-head section-head--split">
@@ -361,40 +396,6 @@
   </div>
 </section>
 
-<!-- ==================================================== PROJECTS ====== -->
-<!-- The projects gallery, and it carries id="projects" because the nav, the
-     drawer, two buttons and the footer all point at that. The walls are
-     dealt as a deck: each screen of scroll brings the next one up from below,
-     leaning towards you and out of focus, and it flattens and sharpens as it
-     lands while the ones beneath sink back and dim. The first eight are
-     dealt here; all nineteen are on /designs/, which is where the button
-     after the deck goes - nineteen screens of scrolling in the middle of the
-     homepage would bury everything below it. Dealt from PROJECTS by main.js;
-     the button set into each card's corner opens its specification. -->
-<section class="section deck-band" id="projects">
-  <div class="shell">
-    <div class="section-head section-head--split">
-      <div>
-        <p class="eyebrow" data-reveal>Through The Glass</p>
-        <h2 class="h1 mt-6 reveal-words" data-reveal="fade">Walk the wall</h2>
-      </div>
-      <div class="section-head__aside">
-        <p class="lede" data-reveal>
-          Keep scrolling and each wall is dealt onto the last. Open any one
-          from its corner for the full specification.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <div class="deck" id="deck" role="region" aria-label="Completed walls">
-    <div class="deck__stage"></div>
-  </div>
-
-  <div class="shell deck__more" data-reveal>
-    <a class="btn btn--outline" href="/designs/"><span>See all our designs</span></a>
-  </div>
-</section>
 <!-- ===================================================== JOURNEY ======= -->
 <!-- The design process as a pinned horizontal run: the section holds the
      screen while the track slides sideways, and each stage draws its stem
