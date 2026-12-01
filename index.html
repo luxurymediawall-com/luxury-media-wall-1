@@ -286,136 +286,70 @@
       </div>
     </div>
 
-    <!-- The site photographs, filed by room. Each folder is a sheet of
-         frosted glass hinged on its bottom edge: the photographs sit behind
-         it and read through the blur, and opening the folder drops the glass
-         and fans them out. Every photograph and caption is in the markup
-         whether the folder is open or shut, so nothing is hidden from search
-         by the animation. Without JavaScript the folders stay shut and the
-         photographs still read through the glass, which is why each one is a
-         real <figure> and not a background image. -->
-    <div class="folders">
-      <div class="folder" data-folder style="--mid: 1">
-        <div class="folder__stage">
-          <span class="folder__back" aria-hidden="true"></span>
-          <ul class="folder__files" id="installFiles1">
-            <li class="folder__file" style="--i: 0">
-              <figure>
-                <img src="assets/img/real-01-living-media-wall-900.jpg"
-                     srcset="assets/img/real-01-living-media-wall-480.jpg 480w, assets/img/real-01-living-media-wall-900.jpg 900w"
-                     sizes="(min-width: 900px) 320px, 80vw" width="1400" height="1099" loading="lazy" decoding="async"
-                     alt="Living room media wall with a marble-look TV surround, walnut shelving and a floating console">
-                <figcaption>Living room media wall &middot; marble surround, walnut shelving, floating console</figcaption>
-              </figure>
-            </li>
-            <li class="folder__file" style="--i: 1">
-              <figure>
-                <img src="assets/img/real-07-walnut-media-wall-900.jpg"
-                     srcset="assets/img/real-07-walnut-media-wall-480.jpg 480w, assets/img/real-07-walnut-media-wall-900.jpg 900w"
-                     sizes="(min-width: 900px) 320px, 80vw" width="1400" height="1518" loading="lazy" decoding="async"
-                     alt="Walnut media wall with full-height cabinets, LED-lit open shelves and a floating unit with lit drawers">
-                <figcaption>Walnut media wall &middot; lit shelving, floating unit with lit drawers</figcaption>
-              </figure>
-            </li>
-            <li class="folder__file" style="--i: 2">
-              <figure>
-                <img src="assets/img/real-09-walnut-media-wall-side-900.jpg"
-                     srcset="assets/img/real-09-walnut-media-wall-side-480.jpg 480w, assets/img/real-09-walnut-media-wall-side-900.jpg 900w"
-                     sizes="(min-width: 900px) 320px, 80vw" width="1400" height="1919" loading="lazy" decoding="async"
-                     alt="Side view of a walnut media wall showing the depth of its lit shelves">
-                <figcaption>The same wall from the side &middot; full-height walnut</figcaption>
-              </figure>
-            </li>
-          </ul>
-          <span class="folder__front" aria-hidden="true"></span>
-          <button class="folder__hit" type="button" aria-expanded="false" aria-controls="installFiles1">
-            <span class="sr-only">Living room photographs, 3 in this folder</span>
-            <span class="folder__close" aria-hidden="true">Close</span>
-          </button>
-        </div>
-        <div class="folder__meta">
-          <h3 class="folder__label">Living rooms</h3>
-          <span class="folder__hint" aria-hidden="true">3 photographs</span>
-        </div>
-      </div>
-
-      <div class="folder" data-folder style="--mid: .5">
-        <div class="folder__stage">
-          <span class="folder__back" aria-hidden="true"></span>
-          <ul class="folder__files" id="installFiles2">
-            <li class="folder__file" style="--i: 0">
-              <figure>
-                <img src="assets/img/real-05-bedroom-tv-wall-900.jpg"
-                     srcset="assets/img/real-05-bedroom-tv-wall-480.jpg 480w, assets/img/real-05-bedroom-tv-wall-900.jpg 900w"
-                     sizes="(min-width: 900px) 320px, 80vw" width="1400" height="1131" loading="lazy" decoding="async"
-                     alt="Bedroom TV wall with a white marble surround, fluted walnut panel, floating drawers and a vanity with an oval mirror">
-                <figcaption>Bedroom TV wall &middot; marble surround, fluted walnut, floating vanity</figcaption>
-              </figure>
-            </li>
-            <li class="folder__file" style="--i: 1">
-              <figure>
-                <img src="assets/img/real-02-bedroom-feature-wall-900.jpg"
-                     srcset="assets/img/real-02-bedroom-feature-wall-480.jpg 480w, assets/img/real-02-bedroom-feature-wall-900.jpg 900w"
-                     sizes="(min-width: 900px) 320px, 80vw" width="1400" height="2326" loading="lazy" decoding="async"
-                     alt="Bedroom feature wall with a fluted walnut headboard panel and built-in niches">
-                <figcaption>Bedroom feature wall &middot; fluted walnut headboard</figcaption>
-              </figure>
-            </li>
-          </ul>
-          <span class="folder__front" aria-hidden="true"></span>
-          <button class="folder__hit" type="button" aria-expanded="false" aria-controls="installFiles2">
-            <span class="sr-only">Bedroom photographs, 2 in this folder</span>
-            <span class="folder__close" aria-hidden="true">Close</span>
-          </button>
-        </div>
-        <div class="folder__meta">
-          <h3 class="folder__label">Bedrooms</h3>
-          <span class="folder__hint" aria-hidden="true">2 photographs</span>
+    <!-- The site photographs as an endless corridor: they fly towards you
+         out of the dark, alternating left and right, and loop for ever. The
+         photographs are real <img> tags with their alt text in the markup,
+         so search reads all of them; the script only moves them. Without
+         JavaScript they sit at their starting depths, a still corridor. -->
+    <div class="corridor" data-corridor>
+      <div class="corridor__scene">
+        <div class="corridor__world">
+          <div class="corridor__plane">
+            <img src="assets/img/real-01-living-media-wall-900.jpg"
+                 srcset="assets/img/real-01-living-media-wall-480.jpg 480w, assets/img/real-01-living-media-wall-900.jpg 900w, assets/img/real-01-living-media-wall-1400.jpg 1400w"
+                 sizes="(min-width: 768px) min(34vw, 580px), 260px" width="1400" height="1099" loading="lazy" decoding="async"
+                 alt="Living room media wall with a marble-look TV surround, walnut shelving and a floating console">
+          </div>
+          <div class="corridor__plane">
+            <img src="assets/img/real-02-bedroom-feature-wall-900.jpg"
+                 srcset="assets/img/real-02-bedroom-feature-wall-480.jpg 480w, assets/img/real-02-bedroom-feature-wall-900.jpg 900w, assets/img/real-02-bedroom-feature-wall-1400.jpg 1400w"
+                 sizes="(min-width: 768px) min(34vw, 580px), 260px" width="1400" height="2326" loading="lazy" decoding="async"
+                 alt="Bedroom feature wall with a fluted walnut headboard panel and built-in niches">
+          </div>
+          <div class="corridor__plane">
+            <img src="assets/img/real-03-entrance-wood-mosaic-900.jpg"
+                 srcset="assets/img/real-03-entrance-wood-mosaic-480.jpg 480w, assets/img/real-03-entrance-wood-mosaic-900.jpg 900w, assets/img/real-03-entrance-wood-mosaic-1400.jpg 1400w"
+                 sizes="(min-width: 768px) min(34vw, 580px), 260px" width="1600" height="1200" loading="lazy" decoding="async"
+                 alt="Entrance feature wall in 3D timber mosaic framed by walnut wall panels">
+          </div>
+          <div class="corridor__plane">
+            <img src="assets/img/real-04-walk-in-wardrobe-900.jpg"
+                 srcset="assets/img/real-04-walk-in-wardrobe-480.jpg 480w, assets/img/real-04-walk-in-wardrobe-900.jpg 900w, assets/img/real-04-walk-in-wardrobe-1400.jpg 1400w"
+                 sizes="(min-width: 768px) min(34vw, 580px), 260px" width="1600" height="1200" loading="lazy" decoding="async"
+                 alt="Walk-in wardrobe in walnut joinery with LED-lit shelving and smoked glass">
+          </div>
+          <div class="corridor__plane">
+            <img src="assets/img/real-05-bedroom-tv-wall-900.jpg"
+                 srcset="assets/img/real-05-bedroom-tv-wall-480.jpg 480w, assets/img/real-05-bedroom-tv-wall-900.jpg 900w, assets/img/real-05-bedroom-tv-wall-1400.jpg 1400w"
+                 sizes="(min-width: 768px) min(34vw, 580px), 260px" width="1400" height="1131" loading="lazy" decoding="async"
+                 alt="Bedroom TV wall with a white marble surround, fluted walnut panel, floating drawers and a vanity with an oval mirror">
+          </div>
+          <div class="corridor__plane">
+            <img src="assets/img/real-06-mirror-console-900.jpg"
+                 srcset="assets/img/real-06-mirror-console-480.jpg 480w, assets/img/real-06-mirror-console-900.jpg 900w, assets/img/real-06-mirror-console-1400.jpg 1400w"
+                 sizes="(min-width: 768px) min(34vw, 580px), 260px" width="1400" height="2339" loading="lazy" decoding="async"
+                 alt="Entrance console in solid wood with a marble top under three gold-framed oval mirrors">
+          </div>
+          <div class="corridor__plane">
+            <img src="assets/img/real-07-walnut-media-wall-900.jpg"
+                 srcset="assets/img/real-07-walnut-media-wall-480.jpg 480w, assets/img/real-07-walnut-media-wall-900.jpg 900w, assets/img/real-07-walnut-media-wall-1400.jpg 1400w"
+                 sizes="(min-width: 768px) min(34vw, 580px), 260px" width="1400" height="1518" loading="lazy" decoding="async"
+                 alt="Walnut media wall with full-height cabinets, LED-lit open shelves and a floating unit with lit drawers">
+          </div>
+          <div class="corridor__plane">
+            <img src="assets/img/real-09-walnut-media-wall-side-900.jpg"
+                 srcset="assets/img/real-09-walnut-media-wall-side-480.jpg 480w, assets/img/real-09-walnut-media-wall-side-900.jpg 900w, assets/img/real-09-walnut-media-wall-side-1400.jpg 1400w"
+                 sizes="(min-width: 768px) min(34vw, 580px), 260px" width="1400" height="1919" loading="lazy" decoding="async"
+                 alt="Side view of a walnut media wall showing the depth of its lit shelves">
+          </div>
         </div>
       </div>
-
-      <div class="folder" data-folder style="--mid: 1">
-        <div class="folder__stage">
-          <span class="folder__back" aria-hidden="true"></span>
-          <ul class="folder__files" id="installFiles3">
-            <li class="folder__file" style="--i: 0">
-              <figure>
-                <img src="assets/img/real-03-entrance-wood-mosaic-900.jpg"
-                     srcset="assets/img/real-03-entrance-wood-mosaic-480.jpg 480w, assets/img/real-03-entrance-wood-mosaic-900.jpg 900w"
-                     sizes="(min-width: 900px) 320px, 80vw" width="1600" height="1200" loading="lazy" decoding="async"
-                     alt="Entrance feature wall in 3D timber mosaic framed by walnut wall panels">
-                <figcaption>Entrance feature wall &middot; 3D timber mosaic, walnut cladding</figcaption>
-              </figure>
-            </li>
-            <li class="folder__file" style="--i: 1">
-              <figure>
-                <img src="assets/img/real-06-mirror-console-900.jpg"
-                     srcset="assets/img/real-06-mirror-console-480.jpg 480w, assets/img/real-06-mirror-console-900.jpg 900w"
-                     sizes="(min-width: 900px) 320px, 80vw" width="1400" height="2339" loading="lazy" decoding="async"
-                     alt="Entrance console in solid wood with a marble top under three gold-framed oval mirrors">
-                <figcaption>Entrance console &middot; marble top, gold oval mirrors</figcaption>
-              </figure>
-            </li>
-            <li class="folder__file" style="--i: 2">
-              <figure>
-                <img src="assets/img/real-04-walk-in-wardrobe-900.jpg"
-                     srcset="assets/img/real-04-walk-in-wardrobe-480.jpg 480w, assets/img/real-04-walk-in-wardrobe-900.jpg 900w"
-                     sizes="(min-width: 900px) 320px, 80vw" width="1600" height="1200" loading="lazy" decoding="async"
-                     alt="Walk-in wardrobe in walnut joinery with LED-lit shelving and smoked glass">
-                <figcaption>Walk-in wardrobe &middot; walnut joinery with LED shelving</figcaption>
-              </figure>
-            </li>
-          </ul>
-          <span class="folder__front" aria-hidden="true"></span>
-          <button class="folder__hit" type="button" aria-expanded="false" aria-controls="installFiles3">
-            <span class="sr-only">Entrance and wardrobe photographs, 3 in this folder</span>
-            <span class="folder__close" aria-hidden="true">Close</span>
-          </button>
-        </div>
-        <div class="folder__meta">
-          <h3 class="folder__label">Entrances &amp; wardrobes</h3>
-          <span class="folder__hint" aria-hidden="true">3 photographs</span>
-        </div>
+      <p class="corridor__title">Walk through our work</p>
+      <div class="corridor__footer">
+        <svg class="corridor__globe" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path stroke="currentColor" stroke-width="1" d="M23 12c0 -6.075 -4.925 -11 -11 -11m11 11c0 6.075 -4.925 11 -11 11m11 -11c0 2.21 -4.925 4 -11 4S1 14.21 1 12M12 1C5.925 1 1 5.925 1 12M12 1c2.761 0 5 4.925 5 11s-2.239 11 -5 11m0 -22C9.239 1 7 5.925 7 12s2.239 11 5 11M1 12c0 6.075 4.925 11 11 11"/>
+        </svg>
+        <p class="corridor__caption">Media walls, feature walls and joinery, fitted across the UAE</p>
       </div>
     </div>
 
@@ -428,14 +362,16 @@
 </section>
 
 <!-- ==================================================== PROJECTS ====== -->
-<!-- The only projects gallery on the page, and it carries id="projects"
-     because the nav, the drawer, two buttons and the footer all point at
-     that. A picker row and a coverflow carousel used to show these same
-     nineteen walls as well; three galleries of one set of photographs is
-     padding, not depth. The walls are laid round the inside of a cylinder:
-     the one in the frame faces you flat, its neighbours turn away along the
-     arc, and the ends fade out. -->
-<section class="section vfc-band" id="projects">
+<!-- The projects gallery, and it carries id="projects" because the nav, the
+     drawer, two buttons and the footer all point at that. The walls are
+     dealt as a deck: each screen of scroll brings the next one up from below,
+     leaning towards you and out of focus, and it flattens and sharpens as it
+     lands while the ones beneath sink back and dim. The first eight are
+     dealt here; all nineteen are on /designs/, which is where the button
+     after the deck goes - nineteen screens of scrolling in the middle of the
+     homepage would bury everything below it. Dealt from PROJECTS by main.js;
+     the button set into each card's corner opens its specification. -->
+<section class="section deck-band" id="projects">
   <div class="shell">
     <div class="section-head section-head--split">
       <div>
@@ -444,39 +380,19 @@
       </div>
       <div class="section-head__aside">
         <p class="lede" data-reveal>
-          One wall in the frame at a time, the rest curving away either side.
-          Step through them, then open the one in the frame for its specification.
+          Keep scrolling and each wall is dealt onto the last. Open any one
+          from its corner for the full specification.
         </p>
       </div>
     </div>
   </div>
 
-  <!-- Only the wall in the frame lies flat. The rest ride round a cylinder,
-       each one turned a little further from the lens than the last, so the
-       row reads as a curve running off both sides of the viewfinder. Dealt
-       from PROJECTS by main.js; click the one in the frame for its
-       specification. -->
-  <div class="vfc" id="vfc" tabindex="0" role="region"
-       aria-roledescription="carousel"
-       aria-label="Completed walls, one in the frame at a time">
-    <div class="vfc__stage">
-      <div class="vfc__strip" id="vfcStrip"></div>
-      <div class="vfc__frame" id="vfcFrame" aria-hidden="true"></div>
-    </div>
+  <div class="deck" id="deck" role="region" aria-label="Completed walls">
+    <div class="deck__stage"></div>
+  </div>
 
-    <p class="vfc__title" id="vfcTitle" aria-hidden="true"></p>
-
-    <div class="vfc__controls">
-      <button type="button" class="vfc__btn" id="vfcPrev" aria-label="Previous wall">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
-      <span class="vfc__count" id="vfcCount"></span>
-      <button type="button" class="vfc__btn" id="vfcNext" aria-label="Next wall">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </button>
-    </div>
-
-    <p class="sr-only" id="vfcLive" aria-live="polite" aria-atomic="true"></p>
+  <div class="shell deck__more" data-reveal>
+    <a class="btn btn--outline" href="/designs/"><span>See all our designs</span></a>
   </div>
 </section>
 <!-- ===================================================== JOURNEY ======= -->

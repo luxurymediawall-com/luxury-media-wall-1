@@ -1259,42 +1259,81 @@
     window.addEventListener('scroll', show, { passive: true });
   }
 
-  /* ============================================= 16b. GLASS FOLDERS */
-  /* The installation photographs, filed by room. A folder is shut by default
-     and CSS owns the lean on hover, so the section still behaves without
-     this; all that is left here is the open state: one folder open at a
-     time, a class on the container so the others can step back, and Escape
-     to shut. The button that covers the card carries aria-expanded, which is
-     also what makes the folder keyboard-operable. */
-  function initFolders() {
-    const wrap = $('.folders');
-    const folders = wrap ? $$('.folder', wrap) : [];
-    if (!folders.length) return;
+  /* ============================================ 16b. ENDLESS CORRIDOR */
+  /* The installation photographs fly out of the dark towards the camera and
+     loop. Each plane's place in the loop is its own start offset plus the
+     shared clock, so one number - elapsed - drives the whole scene and a
+     pause is just not advancing it. The clock only runs while the corridor
+     is on screen, and a frame gap is capped so coming back from another tab
+     does not jump the photographs forward. Reduced motion gets the still
+     corridor at its starting depths. */
+  function initCorridor() {
+    const root = $('[data-corridor]');
+    const planes = root ? $$('.corridor__plane', root) : [];
+    const total = planes.length;
+    if (!total) return;
 
-    function open(folder) {
-      folders.forEach((f) => {
-        const on = f === folder;
-        f.classList.toggle('is-open', on);
-        const btn = $('.folder__hit', f);
-        if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    const Z_FAR = -2400, Z_NEAR = 780, RANGE = Z_NEAR - Z_FAR;
+    const DURATION = 16;                    /* seconds for one photograph's run */
+    const FADE_IN = .06, FADE_OUT = .04;    /* fractions of that run */
+    const ANGLE = 24;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const imgs = planes.map((p) => $('img', p));
+
+    let offsetX = 0, elapsed = 0, last = 0, raf = 0;
+
+    const fade = (p) => p < FADE_IN ? p / FADE_IN : p > 1 - FADE_OUT ? (1 - p) / FADE_OUT : 1;
+
+    function measure() {
+      const w = root.clientWidth;
+      const planeW = Math.min(w * .34, w < 768 ? 260 : 580);
+      offsetX = w * .33;
+      planes.forEach((plane) => {
+        plane.style.width = planeW + 'px';
+        plane.style.height = (planeW * 4 / 3) + 'px';
       });
-      wrap.classList.toggle('has-open', !!folder);
     }
 
-    folders.forEach((folder) => {
-      const btn = $('.folder__hit', folder);
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        open(folder.classList.contains('is-open') ? null : folder);
+    function draw() {
+      planes.forEach((plane, i) => {
+        const p = (i / total + elapsed / DURATION) % 1;
+        const left = i % 2 === 0;
+        plane.style.transform =
+          `translate(-50%, -50%) translate3d(${left ? -offsetX : offsetX}px, 0, ${(Z_FAR + p * RANGE).toFixed(1)}px)` +
+          ` rotateY(${left ? ANGLE : -ANGLE}deg)`;
+        plane.style.zIndex = String(Math.round(p * 1000));
+        if (imgs[i]) imgs[i].style.opacity = fade(p).toFixed(3);
       });
-    });
+    }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || !wrap.classList.contains('has-open')) return;
-      const current = $('.folder.is-open .folder__hit', wrap);
-      open(null);
-      if (current) current.focus();
-    });
+    function tick(now) {
+      elapsed += Math.min(now - last, 50) / 1000;
+      last = now;
+      draw();
+      raf = requestAnimationFrame(tick);
+    }
+    function play() {
+      if (raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+    function stop() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+
+    measure();
+    draw();
+    window.addEventListener('resize', () => { measure(); draw(); });
+    if (still) return;
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) play(); else stop();
+      }).observe(root);
+    } else {
+      play();
+    }
   }
 
   /* ============================================ 17. STATIC MEDIA -> IK */
@@ -2302,282 +2341,137 @@ void main() {
     });
   }
 
-  /* ===================================================== 21. VIEWFINDER */
-  /* A row of square photographs where only the one in the frame lies flat.
-     The rest are folded away on their edge - turned a quarter round and
-     tipped back - so the row reads as a stack either side of the frame.
+  /* ==================================================== 21. PROJECT DECK */
+  /* The walls dealt from PROJECTS as a scroll-driven deck: the next card
+     rises from below leaning towards you and out of focus, flattens and
+     sharpens as it lands, and the cards beneath lean back, sink and dim.
 
-     Nothing moves per frame here. The strip's spring is sampled once into a
-     CSS linear() easing and handed to the browser, which then runs the whole
-     move on the compositor; the fold and the widening run on their own
-     curve. The only work per step is setting a transform and a width. */
-  function initViewfinder() {
-    const root = $('#vfc');
-    const strip = $('#vfcStrip');
-    const frameEl = $('#vfcFrame');
-    if (!root || !strip || typeof PROJECTS === 'undefined' || !PROJECTS.length) return;
+     One number drives every card: the deck's scroll progress, smoothed by an
+     overdamped spring so it follows the wheel closely and never overshoots.
+     The spring only runs while it has somewhere to go, so a still page costs
+     nothing. Reduced motion gets no travel at all - each card simply appears
+     in place when its turn comes. */
+  const DECK_COUNT = 8;          /* the rest are on /designs/ */
+  const DECK_SCREEN = 85;        /* svh of scrolling per card */
 
-    const items = PROJECTS;
-    const n = items.length;
-    /* ---- the arc -------------------------------------------------------
-       Ported from the tilted-grid component. The row is laid on the inside
-       of a cylinder: the wall in the frame faces you flat, its neighbours
-       turn away round the arc, and the ends fade out.
+  function initDeck() {
+    const root = $('#deck');
+    const stage = root ? $('.deck__stage', root) : null;
+    if (!stage || typeof PROJECTS === 'undefined' || !PROJECTS.length) return;
 
-       CAMERA is how far the lens sits from the screen as a multiple of the
-       radius. Just past the axis, so the near ends swell as they come
-       toward it; much further back and the row flattens out however tight
-       the cylinder.
+    const list = PROJECTS.slice(0, DECK_COUNT);
+    const corner = (cls) =>
+      `<svg class="deck__corner ${cls}" viewBox="0 0 18 18" aria-hidden="true"><path d="M18 0V18H0A18 18 0 0 0 18 0Z"/></svg>`;
 
-       The component sizes its cylinder off the frame's width. That works
-       for a band whose tiles are always a small share of it, but here the
-       photograph is a fixed, deliberately large object - 44svh, and 62vw on
-       a phone - so pulling the radius off the width made the curve depend
-       on the window: 42 degrees between walls on a narrow pane, where
-       neighbours went edge-on exactly as the old fold did, and 14 on a wide
-       one, where the arc flattened into a plain row.
-
-       So the radius is pulled off the photograph instead. PITCH is the
-       angle from one wall to the next, fixed, which makes the curve the
-       same shape on a phone and an ultrawide; only how many walls fit
-       either side changes. 34 turns a neighbour far enough to read as an
-       arc while leaving it plainly a photograph. */
-    const CAMERA = 1.4;
-    const PITCH = 34;    /* degrees from one wall to the next */
-    const LIMIT = 76;    /* past this a wall is off the arc, so it is dropped */
-    const DUR = 0.8;   /* seconds */
-    const BOUNCE = 0.2;
-
-    /* ---- the spring, sampled into an easing curve ----------------------
-       A critically-ish damped spring has no closed-form CSS equivalent, so
-       it is evaluated at a few dozen points and handed over as linear().
-       The browser interpolates between them, which is indistinguishable at
-       this duration and costs nothing per frame. */
-    const springAt = (t, bounce, duration) => {
-      const zeta = 1 - Math.min(Math.max(bounce, 0), 0.9);
-      const w = (2 * Math.PI) / Math.max(duration, 0.05);
-      if (zeta >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
-      const wd = w * Math.sqrt(1 - zeta * zeta);
-      return 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t));
-    };
-    function springEasing(bounce, duration, samples) {
-      samples = samples || 48;
-      const zeta = 1 - Math.min(Math.max(bounce, 0), 0.9);
-      const w = (2 * Math.PI) / Math.max(duration, 0.05);
-      /* Stop once the envelope is inside a thousandth. */
-      const T = Math.log(1000) / (zeta * w);
-      const pts = [];
-      for (let k = 0; k <= samples; k++) {
-        const v = k === samples ? 1 : springAt((k / samples) * T, bounce, duration);
-        pts.push(String(+v.toFixed(4)));
-      }
-      return { easing: 'linear(' + pts.join(', ') + ')', ms: Math.round(T * 1000) };
-    }
-
-    /* linear() is recent. Where it is missing, a plain curve carries the
-       move instead - slightly less springy, and nobody can tell without
-       the two side by side. */
-    const hasLinear = window.CSS && CSS.supports &&
-      CSS.supports('transition-timing-function', 'linear(0, 1)');
-    const spring = hasLinear
-      ? springEasing(BOUNCE, DUR)
-      : { easing: 'cubic-bezier(.22, 1, .36, 1)', ms: Math.round(DUR * 1000) };
-
-    /* The full srcset ladder, not the card one. The wall in the frame is the
-       largest photograph on the page - up to 620px square, and twice that in
-       device pixels on a retina screen - so it needs the 1400 to stay sharp.
-       The sizes attribute has to track --vfc-size exactly: it was a hardcoded
-       340px, which held every tile to the 900 however big the frame grew. */
-    strip.innerHTML = items.map((p, i) => `
-      <div class="vfc__slot">
-        <div class="vfc__holder">
-          <button type="button" class="vfc__photo" data-i="${i}"
-                  aria-label="${esc(p.title)}, ${i + 1} of ${n}" tabindex="-1">
-            <img src="${asset(p.img + '-480.jpg')}" srcset="${srcset(p.img)}"
-                 sizes="(max-width: 760px) min(78vw, 620px), min(56svh, 620px)"
-                 alt="${esc(p.alt)}" draggable="false"
-                 loading="lazy" decoding="async">
-          </button>
+    stage.innerHTML = list.map((p, i) => `
+      <article class="deck__card" style="z-index:${i + 1}" aria-label="${esc(p.title)}: ${esc(p.short)}">
+        <div class="deck__sheet">
+          <img src="${asset(p.img + '-1400.jpg')}" srcset="${srcset(p.img)}"
+               sizes="(max-width: 640px) 100vw, min(92vw, 1480px)"
+               loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" alt="${esc(p.alt)}">
+          <span class="deck__visit">
+            ${corner('deck__corner--top')}${corner('deck__corner--side')}
+            <button type="button" class="deck__btn" data-i="${i}"
+                    aria-label="Open the ${esc(p.title)} specification">
+              <span class="deck__label">
+                <span class="deck__name">${esc(p.title)}</span>
+                <span class="deck__where">${esc(p.location)}</span>
+              </span>
+              <span class="deck__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </span>
+            </button>
+          </span>
+          <span class="deck__dim" aria-hidden="true"></span>
         </div>
-      </div>`).join('');
+      </article>`).join('');
 
-    const stage = $('.vfc__stage', root);
-    const slots = $$('.vfc__slot', strip);
-    const holders = $$('.vfc__holder', strip);
-    const photos = $$('.vfc__photo', strip);
-    const titleEl = $('#vfcTitle');
-    const countEl = $('#vfcCount');
-    const liveEl = $('#vfcLive');
-    const prevBtn = $('#vfcPrev');
-    const nextBtn = $('#vfcNext');
+    const cards = $$('.deck__card', stage);
+    const dims = cards.map((c) => $('.deck__dim', c));
+    const count = cards.length;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.style.height = (count * DECK_SCREEN) + 'svh';
 
-    /* Resolve a CSS length that is held in a custom property.
+    const ENTER = .72;           /* share of each card's screen spent arriving */
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    /* how far card j has arrived: 0 below the window, 1 landed */
+    const arrived = (j, v) => j <= 0 ? 1
+      : easeOut(clamp01((v * Math.max(1, count - 1) - (j - 1)) / ENTER));
 
-       getComputedStyle().getPropertyValue() hands back the property's text,
-       not a used value: for `--vfc-size: 240px` that parses, but the moment
-       the value becomes an expression - min(clamp(190px, 44svh, 460px),
-       62vw) - parseFloat returns NaN and every photograph collapses to zero
-       width. So the browser is asked to do the arithmetic: a hidden probe is
-       given that very property as its width, and its box is measured. */
-    const probe = document.createElement('div');
-    probe.setAttribute('aria-hidden', 'true');
-    probe.style.cssText = 'position:absolute;top:0;left:0;height:0;visibility:hidden;pointer-events:none';
-    root.appendChild(probe);
-    const px = (name) => {
-      probe.style.width = `var(${name})`;
-      const w = probe.getBoundingClientRect().width;
-      return w > 0 ? w : 0;
-    };
-    const pad2 = (v) => (v < 10 ? '0' + v : String(v));
-    const clampI = (i) => (i < 0 ? 0 : i > n - 1 ? n - 1 : Math.round(i));
+    let vh = window.innerHeight / 100;
+    let target = 0, pos = 0, vel = 0, raf = 0, last = 0;
 
-    let active = 0;
-    let movingUntil = 0;
-
-    /* The strip no longer travels - each wall rides the arc on its own, so
-       the spring belongs to the slot. */
-    slots.forEach((s) => {
-      s.style.transition =
-        `transform ${spring.ms}ms ${spring.easing}, opacity ${spring.ms}ms linear`;
-    });
-
-    function apply(land) {
-      /* Lay the row on the cylinder. One photograph plus its gap has to
-         span PITCH degrees of arc, which fixes the radius. */
-      const size = px('--vfc-size');
-      const gap = px('--vfc-gap');
-      const pitch = PITCH;
-      const radius = Math.max(1, (size + gap) / ((pitch * Math.PI) / 180));
-      const limit = LIMIT;
-
-      /* The vanishing point sits just past the axis, so the near ends swell
-         as they come toward the lens instead of the row flattening out. */
-      stage.style.perspective = (radius * CAMERA).toFixed(2) + 'px';
-
-      for (let i = 0; i < n; i++) {
-        /* Negated so the walls still to come sit to the right, the way the
-           strip used to run and the way the next/prev arrows read. */
-        const angle = -(i - active) * pitch;
-        const off = Math.abs(angle);
-        /* Out to the axis, round it, and back in: the photograph ends up on
-           the cylinder's surface at this angle, still facing outward. */
-        slots[i].style.transform =
-          `translateZ(${radius.toFixed(2)}px) rotateY(${angle.toFixed(3)}deg) ` +
-          `translateZ(${(-radius).toFixed(2)}px)`;
-        slots[i].style.visibility = off > limit ? 'hidden' : 'visible';
-        /* Fades with distance round the arc, so the row recedes into the
-           page rather than stopping at a hard edge. */
-        slots[i].style.opacity =
-          off > limit ? '0' : (1 - Math.pow(off / limit, 2.2)).toFixed(3);
-
-        /* Lazy loading keys off the intersection of a box the browser has
-           already laid out, and these boxes are flung round a cylinder: a
-           wall could swing into the frame still blank, showing the holder's
-           bare fill. So anything within a step of the arc is promoted to an
-           eager load, which starts the fetch while it is still off to the
-           side. Everything further out stays lazy. */
-        const im = photos[i].querySelector('img');
-        if (im && im.loading === 'lazy' && off <= limit + pitch) im.loading = 'eager';
-        /* Nearest the frame paints last. */
-        slots[i].style.zIndex = String(10000 - Math.round(off * 10));
-        photos[i].tabIndex = i === active ? 0 : -1;
-        if (i === active) photos[i].setAttribute('aria-current', 'true');
-        else photos[i].removeAttribute('aria-current');
-      }
-
-      const p = items[active] || {};
-      if (titleEl) titleEl.innerHTML = `<span>${esc(p.title || '')}</span>`;
-      if (countEl) countEl.innerHTML = `<b>${pad2(active + 1)}</b> / ${pad2(n)}`;
-      if (liveEl) liveEl.textContent = `Wall ${active + 1} of ${n}: ${p.title || ''}`;
-      if (prevBtn) prevBtn.disabled = active <= 0;
-      if (nextBtn) nextBtn.disabled = active >= n - 1;
-
-      /* Restart the frame's pulse. Removing the class is not enough on its
-         own - the animation only restarts once a reflow has been forced
-         between taking it off and putting it back. */
-      if (land && frameEl && !REDUCED) {
-        frameEl.classList.remove('is-land');
-        void frameEl.offsetWidth;
-        frameEl.classList.add('is-land');
-      }
+    function read() {
+      const span = root.offsetHeight - window.innerHeight;
+      target = span > 0 ? clamp01(-root.getBoundingClientRect().top / span) : 0;
     }
 
-    function go(i) {
-      const next = clampI(i);
-      if (next === active) return;
-      const now = performance.now();
-      /* Input is ignored until the move has landed, so a held arrow key
-         cannot outrun the fold and leave photographs part-turned. */
-      if (!REDUCED && now < movingUntil) return;
-      movingUntil = REDUCED ? 0 : now + DUR * 1000;
-      active = next;
-      apply(true);
-    }
-
-    /* A swipe must not also count as a click on the photograph it ended on. */
-    const swipe = { id: -1, x: 0, done: false };
-
-    photos.forEach((b, i) => {
-      b.addEventListener('click', () => {
-        if (swipe.done) return;
-        if (i === active) openModal(i);
-        else go(i);
+    function draw(v) {
+      cards.forEach((card, i) => {
+        const a = arrived(i, v);
+        if (still) {
+          card.style.transform = a >= .5 ? 'none' : `translateY(${(110 * vh).toFixed(1)}px)`;
+          return;
+        }
+        let above = 0;            /* cards now lying on this one, counted smoothly */
+        for (let j = i + 1; j < count; j++) above += arrived(j, v);
+        above = Math.min(3, above);
+        const y = ((1 - a) * 108 - above * 5) * vh;   /* covered cards lift so their edges show */
+        const rx = -(1 - a) * 30 + above * 5;
+        const s = .9 + .1 * a - above * .05;
+        const blur = Math.pow(1 - a, 2) * 12 + above * 1.1;
+        card.style.transform =
+          `translateY(${y.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+        card.style.filter = blur > .05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+        dims[i].style.opacity = (above * .15).toFixed(3);
       });
+    }
+
+    /* Stiffness 380, damping 48, mass .35 - overdamped, so no overshoot.
+       Stepped in fixed 1/240 s slices: in one step per frame the damping
+       term alone is 137 x dt, which past dt = 1/70 s flips sign every step
+       and runs the value off to NaN - and a NaN transform is silently
+       dropped, so the cards would just freeze. */
+    function tick(now) {
+      let dt = Math.min(Math.max(0, (now - last) / 1000), .05);
+      last = now;
+      while (dt > 0) {
+        const h = Math.min(dt, 1 / 240);
+        vel += ((380 * (target - pos) - 48 * vel) / .35) * h;
+        pos += vel * h;
+        dt -= h;
+      }
+      if (!Number.isFinite(pos) || !Number.isFinite(vel)) { pos = target; vel = 0; }
+      if (Math.abs(target - pos) < 1e-4 && Math.abs(vel) < 1e-4) {
+        pos = target; vel = 0; raf = 0;
+        draw(pos);
+        return;
+      }
+      draw(pos);
+      raf = requestAnimationFrame(tick);
+    }
+
+    function onScroll() {
+      read();
+      if (still) { draw(target); return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+
+    read();
+    pos = target;
+    draw(pos);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { vh = window.innerHeight / 100; onScroll(); });
+    /* Sections above can change height without a scroll (the pinned
+       services band re-measures itself as photographs load), which moves
+       the deck under a still page - re-read when the page's size changes. */
+    if ('ResizeObserver' in window) new ResizeObserver(onScroll).observe(document.body);
+
+    stage.addEventListener('click', (e) => {
+      const btn = e.target.closest('.deck__btn');
+      if (btn) openModal(Number(btn.dataset.i));
     });
-
-    if (prevBtn) prevBtn.addEventListener('click', () => go(active - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => go(active + 1));
-
-    root.addEventListener('keydown', (e) => {
-      let to = -1;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') to = active + 1;
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') to = active - 1;
-      else if (e.key === 'Home') to = 0;
-      else if (e.key === 'End') to = n - 1;
-      else return;
-      e.preventDefault();
-      go(to);
-    });
-
-    /* ---- swipe. One step per gesture, past a 40px threshold. */
-    root.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.vfc__controls')) return;
-      swipe.id = e.pointerId; swipe.x = e.clientX; swipe.done = false;
-    });
-    root.addEventListener('pointermove', (e) => {
-      if (swipe.id !== e.pointerId || swipe.done) return;
-      const dx = e.clientX - swipe.x;
-      if (Math.abs(dx) <= 40) return;
-      swipe.done = true;
-      go(active + (dx < 0 ? 1 : -1));
-    });
-    const end = () => { swipe.id = -1; setTimeout(() => { swipe.done = false; }, 0); };
-    root.addEventListener('pointerup', end);
-    root.addEventListener('pointercancel', end);
-
-    /* The widths come from CSS custom properties, so a change has to be
-       re-read rather than recomputed here - and height counts as much as
-       width now that the frame is sized off the viewport. Miss a height
-       change and the strip keeps offsetting by the old folded width, which
-       leaves the open photograph off centre.
-
-       The sizes use svh, which does not move when a phone's URL bar hides,
-       so this only fires on a real resize or a rotation. */
-    let lw = window.innerWidth;
-    let lh = window.innerHeight;
-    const reread = () => {
-      if (Math.abs(window.innerWidth - lw) < 20 &&
-          Math.abs(window.innerHeight - lh) < 20) return;
-      lw = window.innerWidth;
-      lh = window.innerHeight;
-      apply(false);
-    };
-    window.addEventListener('resize', reread);
-    window.addEventListener('orientationchange', () => {
-      setTimeout(() => { lw = -1; lh = -1; reread(); }, 220);
-    });
-
-    apply(false);
   }
 
   /* ========================================================= 19. MARQUEE */
@@ -2618,9 +2512,9 @@ void main() {
     initCoverflow();
     initMarquee();
     initLens();
-    initViewfinder();
+    initDeck();
     initFloat();
-    initFolders();
+    initCorridor();
 
     initWordReveal();
     initReveal();
