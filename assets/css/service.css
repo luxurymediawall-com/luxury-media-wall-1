@@ -107,7 +107,7 @@
    phones so a wide table never pushes the page wider than the screen. */
 .svc__table-wrap { margin-top: 1.5rem; overflow-x: auto; }
 .svc__table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.svc__table th, .svc__table td { padding: .7rem .8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.svc__table th, .svc__table td { padding: .7rem .8rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 .svc__table thead th { font-weight: 500; border-bottom-color: currentColor; }
 .svc__table tbody th { font-weight: 500; }
 .svc__table td { color: var(--muted); }
@@ -115,3 +115,6 @@
 
 /* Project photos are portrait phone shots: keep them upright instead of the 4:3 crop. */
 .svc__gallery--tall img { aspect-ratio: 3 / 4; }
+
+/* Arabic pages: bullets sit on the right. */
+[dir="rtl"] .svc__list { padding-left: 0; padding-right: 1.2rem; }
