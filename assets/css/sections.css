@@ -1979,14 +1979,16 @@ html:not(.js) .signoff__mark path { stroke-dashoffset: 0; }
   position: sticky; top: 0;
   height: 100svh; overflow: hidden;
   display: grid; place-items: center;
-  /* clear of the fixed header, so a landed card is never tucked under it */
-  padding: var(--header-h) var(--gutter) 3svh;
+  /* clear of the fixed header at the top, and of the floating WhatsApp
+     button at the bottom, which would otherwise sit on the corner label */
+  --deck-foot: 104px;
+  padding: var(--header-h) var(--gutter) var(--deck-foot);
   perspective: 1800px;
 }
 
 .deck__card {
   grid-area: 1 / 1;
-  width: min(100%, calc((100svh - var(--header-h) - 6svh) * 16 / 9), 1480px);
+  width: min(100%, 1480px);
   transform-origin: 50% 25%;
   will-change: transform, filter;
 }
@@ -1998,6 +2000,10 @@ html:not(.js) .signoff__mark path { stroke-dashoffset: 0; }
 }
 .deck__sheet img {
   display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  /* On a wide, short window 16:9 would run off the bottom, so the height is
+     capped and the card keeps its full width - the photograph crops to a
+     wider panorama instead of the whole card shrinking. */
+  max-height: calc(100svh - var(--header-h) - var(--deck-foot) - 2svh);
 }
 
 /* ---- the visit button, set into a corner cut out of the card ---- */
@@ -2045,6 +2051,7 @@ html:not(.js) .signoff__mark path { stroke-dashoffset: 0; }
 .deck__more { display: flex; justify-content: center; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
 
 @media (max-width: 640px) {
+  .deck__stage { --deck-foot: 88px; }
   .deck__card { width: 100%; }
   .deck__sheet { border-radius: 18px; }
   .deck__sheet img { aspect-ratio: 4 / 5; }

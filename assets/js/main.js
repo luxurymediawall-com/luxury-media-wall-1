@@ -1286,11 +1286,12 @@
 
     function measure() {
       const w = root.clientWidth;
-      const planeW = Math.min(w * .34, w < 768 ? 260 : 580);
+      /* landscape planes: the site photographs are mostly wider than tall */
+      const planeW = w < 768 ? Math.min(w * .62, 340) : Math.min(w * .48, 820);
       offsetX = w * .33;
       planes.forEach((plane) => {
         plane.style.width = planeW + 'px';
-        plane.style.height = (planeW * 4 / 3) + 'px';
+        plane.style.height = (planeW * 3 / 4) + 'px';
       });
     }
 
