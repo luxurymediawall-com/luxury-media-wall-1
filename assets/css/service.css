@@ -112,3 +112,6 @@
 .svc__table tbody th { font-weight: 500; }
 .svc__table td { color: var(--muted); }
 .svc__section > .svc__list a, .svc__card h3 a { border-bottom: 1px solid currentColor; }
+
+/* Project photos are portrait phone shots: keep them upright instead of the 4:3 crop. */
+.svc__gallery--tall img { aspect-ratio: 3 / 4; }
