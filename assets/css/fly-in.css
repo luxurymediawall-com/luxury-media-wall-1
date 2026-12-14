@@ -1,0 +1,65 @@
+/* Fly-in: a scroll-scrubbed camera move from outside a Dubai tower to the
+   media wall. The track is tall; the frame sticks while the film is scrubbed. */
+.flyin { position: relative; background: var(--ink); color: var(--ivory); }
+.flyin__track { position: relative; height: 520svh; isolation: isolate; }
+.flyin__frame { position: sticky; top: 0; height: 100svh; overflow: hidden; z-index: 1; }
+
+.flyin__film {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block; background: var(--ink);
+  pointer-events: none; user-select: none;
+}
+/* Light washes along the edges the type stands on; the middle keeps its contrast. */
+.flyin__veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(18,16,13,.62) 0%, rgba(18,16,13,.32) 18%, rgba(18,16,13,0) 42%),
+    linear-gradient(to right, rgba(18,16,13,.5) 0%, rgba(18,16,13,.18) 26%, rgba(18,16,13,0) 48%);
+}
+
+.flyin__stage { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.flyin__beat { position: absolute; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.flyin__beat .eyebrow { color: var(--champagne); white-space: nowrap; }
+
+.flyin__big {
+  margin: .5em 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.2vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  color: var(--white);
+  text-shadow: 0 2px 30px rgba(0,0,0,.35);
+}
+.flyin__beat--open { left: var(--gutter); bottom: 14svh; width: min(44rem, calc(100% - 2 * var(--gutter))); }
+.flyin__beat--note { left: var(--gutter); right: var(--gutter); bottom: 12svh; text-align: center; }
+.flyin__num {
+  margin: 0; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--champagne);
+}
+.flyin__text {
+  max-width: 28ch; margin: .9rem auto 0;
+  font-family: var(--font-serif); font-size: clamp(1.3rem, 2vw, 1.9rem); line-height: 1.3; color: var(--white);
+  text-shadow: 0 2px 24px rgba(0,0,0,.45);
+}
+.flyin__beat--end { left: var(--gutter); bottom: 12svh; width: min(46rem, calc(100% - 2 * var(--gutter))); }
+.flyin__cta { margin-top: 2rem; pointer-events: auto; }
+
+/* The dark of the page rises into the last of the picture, so the section
+   hands over instead of ending at a hard edge. */
+.flyin__outro {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 45svh; z-index: 2; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(18,16,13,0) 0%, rgba(18,16,13,.18) 30%, rgba(18,16,13,.6) 62%, var(--ink) 94%);
+}
+
+@media (max-width: 820px) {
+  .flyin__track { height: 400svh; }
+  .flyin__big { font-size: clamp(2rem, 9vw, 3rem); }
+  .flyin__beat--open, .flyin__beat--end { bottom: 12svh; }
+}
+
+/* Reduced motion: one screen, the last frame, the closing words. */
+@media (prefers-reduced-motion: reduce) {
+  .flyin__track { height: 100svh; }
+  .flyin__outro { height: 10svh; }
+  .flyin__beat--end { opacity: 1; visibility: visible; }
+}
