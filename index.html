@@ -58,7 +58,6 @@
 <link rel="stylesheet" href="assets/css/sections.css">
 <link rel="stylesheet" href="assets/css/loader.css">
 <link rel="stylesheet" href="assets/css/flow-nav.css">
-<link rel="stylesheet" href="assets/css/marble-light.css">
 
 <!-- Most photography is served from ImageKit. -->
 <link rel="preconnect" href="https://ik.imagekit.io" crossorigin>
@@ -647,35 +646,6 @@
 
 <!-- The design process now runs as the pinned JOURNEY section above. -->
 
-<!-- ================================================ MARBLE LIGHT ======= -->
-<!-- A marble bust relit by the cursor (RELUMA, assets/vendor/reluma.js): the
-     photo plus its depth map, drawn in WebGL. Without WebGL the plain photo
-     shows. The engine pauses while the section is off screen. -->
-<section class="section marble-light" id="marble-light" aria-labelledby="marbleLightTitle">
-  <div class="shell marble-light__grid">
-    <div class="marble-light__copy">
-      <p class="eyebrow" data-reveal>Light &amp; Stone</p>
-      <h2 class="h1 mt-6 reveal-words" data-reveal="fade" id="marbleLightTitle">Marble comes alive in the right light</h2>
-      <p class="lede mt-6" data-reveal>
-        Move your cursor over the stone. The same is true of a media wall: hidden
-        LED strips and well-placed spotlights bring out the veining, depth and
-        texture of marble, travertine and fluted wood.
-      </p>
-      <p class="marble-light__hint" data-reveal>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
-        Point, or tap, to move the light
-      </p>
-    </div>
-    <div class="marble-light__frame" data-reveal>
-      <reluma-light class="marble-light__img"
-        src="assets/img/reluma/marble-bust.jpg"
-        depth="assets/img/reluma/marble-bust-depth.png"
-        preset="soft-studio"
-        alt="Carved white marble bust with curled hair and beard, lit from the side"></reluma-light>
-    </div>
-  </div>
-</section>
-
 <!-- =================================================== MATERIALS ======= -->
 <section class="section bg-white">
   <div class="shell">
@@ -1240,7 +1210,6 @@
 <script src="assets/js/signature.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/flow-nav.js" defer></script>
-<script src="assets/vendor/reluma.js" defer></script>
 <script src="assets/js/silk-gradient.js" defer></script>
 <!-- Reads ANALYTICS from site-config.js. Does nothing at all while the IDs
      there are empty - no tag, no cookies, no request - so it is safe to ship
