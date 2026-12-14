@@ -113,7 +113,7 @@ const IMAGEKIT = {
      A new photo therefore works the moment it is dropped in. Upload it to
      ImageKit later, delete its name from this list, and it moves to the CDN
      with no other change. */
-  localOnly: ['showcase-*', 'entry-*', 'service-bathroom', 'service-kitchen-dubai', 'luxury-media-wall-film', 'hero-interior', 'showcase-film', 'why-film',
+  localOnly: ['showcase-*', 'entry-*', 'service-bathroom', 'service-kitchen-dubai', 'luxury-media-wall-film', 'hero-interior', 'hero-interior-4k', 'showcase-film', 'why-film',
               'material-calacatta-marble', 'material-calacatta-gold', 'material-travertine',
               'material-charcoal-stone', 'material-oak-fluted', 'material-walnut-fluted',
               'material-white-fluted', 'material-smoked-oak', 'material-brass-walnut',
@@ -123,6 +123,7 @@ const IMAGEKIT = {
 /* ------------------------------------------------------------------ MEDIA */
 const MEDIA = {
   heroVideo:  'assets/video/hero-interior.mp4', // 1920x1080, the hero's only background
+  heroVideo4k: 'assets/video/hero-interior-4k.mp4', // 3840x2160, only for large high-resolution screens
   reelVideo:  'assets/video/luxury-media-wall-film.mp4' // "Watch the transformation" section
 };
 

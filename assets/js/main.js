@@ -218,8 +218,13 @@
        loading speed is a ranking signal as well as a courtesy. So it starts
        once the page has loaded and the browser is idle: the headline paints
        on the dark ground first, then the film fades up over it. */
+    /* Screens with 2560+ device pixels across on a fast connection get the
+       4K film; everyone else gets the lighter 1080p one. */
+    const bigScreen = Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1) >= 2560;
+    const fast = !conn.effectiveType || conn.effectiveType === '4g';
+    const film = (MEDIA.heroVideo4k && bigScreen && fast) ? MEDIA.heroVideo4k : src;
     const begin = () => {
-      video.src = asset(src);
+      video.src = asset(film);
       const p = video.play();
       if (p && p.catch) p.catch(() => {
         /* Autoplay refused (Low Power Mode): show the paused first frame. */
