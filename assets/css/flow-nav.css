@@ -1,0 +1,55 @@
+/* Flow nav (assets/js/flow-nav.js): the header menu as a dark glass bar with a liquid-glass bead under the active
+   tab. Only applies when the script has set it up (.nav.has-flow); otherwise the plain text menu shows. */
+.nav.has-flow {
+  --flow-k: .5;
+  position: relative;
+  gap: 0;
+  align-self: stretch;
+  width: calc(1080px * var(--flow-k));
+}
+.flow {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 170px * var(--flow-k));
+  width: calc(1080px * var(--flow-k));
+  height: calc(310px * var(--flow-k));
+  pointer-events: none;
+}
+.flow__gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flow__stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 310px;
+  transform: scale(var(--flow-k));
+  transform-origin: 0 0;
+}
+.flow__icon {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; color: #fff;
+  will-change: transform, opacity;
+}
+.flow__icon svg {
+  width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.flow__label {
+  position: absolute; left: 0; top: 0; width: 200px; text-align: center; white-space: nowrap;
+  font-family: var(--font-sans, "Jost", sans-serif); font-weight: 500; font-size: 22px; letter-spacing: .14em;
+  text-transform: uppercase; color: #fff; opacity: 0;
+  will-change: transform, opacity, filter;
+}
+/* The real links become the tab buttons: transparent cells over each tab. */
+.nav.has-flow .nav__link {
+  position: absolute;
+  left: calc((var(--x) * 1px - 75px) * var(--flow-k));
+  top: calc(50% - 62px * var(--flow-k));
+  width: calc(150px * var(--flow-k));
+  height: calc(124px * var(--flow-k));
+  padding: 0;
+  border-radius: calc(46px * var(--flow-k));
+  color: transparent;
+  overflow: hidden;
+}
+.nav.has-flow .nav__link::after { display: none; }
+.nav.has-flow .nav__link:focus-visible { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); outline: none; }
