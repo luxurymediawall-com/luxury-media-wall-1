@@ -82,6 +82,17 @@
   </section>
 
   <section class="svc__section">
+    <h2>A real project, in motion</h2>
+    <div class="moving-photo" style="overflow:hidden;position:relative;aspect-ratio:16/9;background:#111">
+      <img src="../assets/img/real-01-living-media-wall-1400.jpg" alt="Living room media wall with a marble-look TV surround and walnut shelving" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;animation:mwSlowZoom 18s ease-in-out infinite alternate;transform-origin:50% 40%">
+    </div>
+    <style>
+      @keyframes mwSlowZoom{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+      @media (prefers-reduced-motion: reduce){.moving-photo img{animation:none!important}}
+    </style>
+  </section>
+
+  <section class="svc__section">
     <h2>Design concepts</h2>
     <p>These are illustrative design concepts, not photographs of completed projects. Your wall is designed to your room's measurements.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px">
