@@ -1988,7 +1988,7 @@ html:not(.js) .signoff__mark path { stroke-dashoffset: 0; }
 
 .deck__card {
   grid-area: 1 / 1;
-  width: min(100%, 960px);
+  width: auto; max-width: 100%;
   transform-origin: 50% 25%;
   will-change: transform, filter;
 }
@@ -1999,11 +1999,12 @@ html:not(.js) .signoff__mark path { stroke-dashoffset: 0; }
   box-shadow: 0 50px 90px -35px rgba(10, 12, 20, .5);
 }
 .deck__sheet img {
-  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  display: block; width: auto; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
   /* On a wide, short window 16:9 would run off the bottom, so the height is
      capped and the card keeps its full width - the photograph crops to a
      wider panorama instead of the whole card shrinking. */
-  max-height: calc(100svh - var(--header-h) - var(--deck-foot) - 2svh);
+  height: calc(100svh - var(--header-h) - var(--deck-foot) - 2svh);
+  max-height: none;
 }
 
 /* ---- the visit button, set into a corner cut out of the card ---- */
@@ -2054,7 +2055,7 @@ html:not(.js) .signoff__mark path { stroke-dashoffset: 0; }
   .deck__stage { --deck-foot: 88px; }
   .deck__card { width: 100%; }
   .deck__sheet { border-radius: 18px; }
-  .deck__sheet img { aspect-ratio: 4 / 5; }
+  .deck__sheet img { aspect-ratio: 4 / 5; width: 100%; height: auto; }
   .deck__btn { gap: .8rem; padding: .7rem .25rem .7rem 1.15rem; }
   .deck__arrow { width: 44px; height: 44px; }
   .deck__arrow svg { width: 20px; height: 20px; }
