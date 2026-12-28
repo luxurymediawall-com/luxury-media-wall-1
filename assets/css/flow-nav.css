@@ -2,16 +2,18 @@
    tab. Only applies when the script has set it up (.nav.has-flow); otherwise the plain text menu shows. */
 .nav.has-flow {
   --flow-k: .5;
+  --flow-w: 1080;
   position: relative;
   gap: 0;
   align-self: stretch;
-  width: calc(1080px * var(--flow-k));
+  width: calc(var(--flow-w) * 1px * var(--flow-k));
+  margin-inline: calc(-61px * var(--flow-k)); /* the glass, not its box, meets the header's gap */
 }
 .flow {
   position: absolute;
   left: 0;
   top: calc(50% - 170px * var(--flow-k));
-  width: calc(1080px * var(--flow-k));
+  width: calc(var(--flow-w) * 1px * var(--flow-k));
   height: calc(310px * var(--flow-k));
   pointer-events: none;
 }
@@ -20,7 +22,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 1080px;
+  width: calc(var(--flow-w) * 1px);
   height: 310px;
   transform: scale(var(--flow-k));
   transform-origin: 0 0;
