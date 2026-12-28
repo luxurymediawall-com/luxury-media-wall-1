@@ -300,15 +300,22 @@ h1, h2, h3, h4 {
 .header.is-scrolled .header__inner { height: 70px; }
 .header.is-hidden { transform: translateY(-105%); }
 
-.brand { display: flex; flex-direction: column; line-height: 1; flex: none; }
-.brand__name {
-  font-family: var(--font-serif); font-size: 1.16rem; letter-spacing: .09em;
-  color: var(--white); text-transform: uppercase; white-space: nowrap;
+.brand {
+  display: flex; flex-direction: column; line-height: 1; flex: none;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: geometricPrecision;
 }
-.brand__name em { font-style: normal; color: var(--champagne); }
+/* Bodoni's hairlines vanish at header size: the small optical size and weight 500 keep every stroke solid. */
+.brand__name {
+  font-family: var(--font-serif); font-size: 1.32rem; font-weight: 500; letter-spacing: .08em;
+  font-optical-sizing: none; font-variation-settings: "opsz" 11;
+  color: #fff; text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+.brand__name em { font-style: normal; color: #D2AE6D; }
 .brand__sub {
-  font-size: .53rem; letter-spacing: .34em; text-transform: uppercase;
-  color: rgba(255,255,255,.5); margin-top: .42rem;
+  font-size: .62rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(255,255,255,.78); margin-top: .5rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
 }
 
 .nav { display: flex; align-items: center; gap: 2.3rem; }
