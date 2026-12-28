@@ -14,7 +14,10 @@
   if (!gl) return;
 
   /* ---------- geometry (stage px; the bar's centre line is y 600) ---------- */
-  const XS = [165, 315, 465, 615, 765, 915];
+  /* The stage is W wide (1080 at least): the bar runs from 61 to W - 61 and the six tabs spread evenly along it,
+     so the bar fills the header between the logo and the button. layout() sets W and XS. */
+  let W = 1080, XS = [165, 315, 465, 615, 765, 915];
+  const PAD = 130; // bar edge to the first and last tab's centre
   const BY = 600, Y0 = 430, CH = 310; // the canvas shows stage y 430 – 740
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, u) => a + (b - a) * u;
@@ -49,7 +52,7 @@
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
   const FS = `#version 300 es
 precision highp float;
-uniform vec2 uRes;uniform float uDpr,uT,uK;uniform vec3 uB,uAcc,uTap;uniform float uSw;
+uniform vec2 uRes;uniform float uDpr,uT,uK,uW;uniform vec3 uB,uAcc,uTap;uniform float uSw;
 out vec4 o;
 const float TAU=6.2831853;
 float sq(float x){return x*x;}
@@ -60,19 +63,19 @@ float sdBox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+mi
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
 vec2 bead(){return vec2(uB.x,572.-uB.y*46.);}
 float shape(vec2 p){
- float bar=sdBox(p-vec2(540.,600.),vec2(479.,62.),46.);
+ float bar=sdBox(p-vec2(uW*.5,600.),vec2(uW*.5-61.,62.),46.);
  vec2 q=p-bead();float sx=uB.z;q.x/=sx;q.y*=mix(1.,sx,.35);
  float bd=(length(q)-46.)*min(1.,1./mix(1.,sx,.35));
  return smin(bar,bd,38.);}
 vec3 bg(vec2 p){
  float ph=TAU*uT/8.;
  vec3 c=vec3(.012,.012,.018);
- vec2 u=p/1080.;
+ vec2 u=p/uW;
  float n=fbm(u*2.2+vec2(cos(ph),sin(ph))*.18);
  c+=vec3(.05,.06,.11)*smoothstep(.35,.85,n)*.7;
  vec2 d=p-vec2(uB.x,650.);
  c+=uAcc*exp(-dot(d*vec2(1.,1.5),d*vec2(1.,1.5))/(2.*230.*230.))*.42;
- vec2 d2=p-vec2(1080.-uB.x,430.);
+ vec2 d2=p-vec2(uW-uB.x,430.);
  c+=uAcc.zxy*exp(-dot(d2,d2)/(2.*300.*300.))*.1;
  return c;}
 void main(){
@@ -100,7 +103,7 @@ void main(){
  glass+=(vec3(1.)*.55+uAcc*.35)*rim*lit;
  float ang=atan(g.y,g.x);
  glass+=(.5+.5*cos(ang*2.+p.x*.006+vec3(0.,2.1,4.2)))*rim*.16;
- float sx=61.+958.*uSw+(p.y-600.)*.7;
+ float sx=61.+(uW-122.)*uSw+(p.y-600.)*.7;
  glass+=vec3(1.)*exp(-sq((p.x-sx)/46.))*sin(3.14159*uSw)*.06;
  glass+=vec3(1.)*.05*smoothstep(-30.,-4.,d)*clamp((p.y-600.)/62.,0.,1.);
  vec2 s=p-(b+vec2(-14.,-20.)*uB.y);
@@ -129,7 +132,7 @@ void main(){
   gl.enableVertexAttribArray(al);
   gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
   const U = {};
-  ['uRes', 'uDpr', 'uT', 'uK', 'uB', 'uAcc', 'uTap', 'uSw'].forEach((n) => (U[n] = gl.getUniformLocation(pr, n)));
+  ['uRes', 'uDpr', 'uT', 'uK', 'uW', 'uB', 'uAcc', 'uTap', 'uSw'].forEach((n) => (U[n] = gl.getUniformLocation(pr, n)));
 
   /* ---------- icons (44 × 44, pathLength 1 so they can erase and redraw) ---------- */
   const P = 'pathLength="1" style="stroke-dasharray:1"';
@@ -142,7 +145,7 @@ void main(){
     `<path d="M10 30V14a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16l-6 5z" ${P}/>`,
   ];
 
-  /* ---------- DOM: the canvas and a 1080 × 310 stage over it ---------- */
+  /* ---------- DOM: the canvas and a W × 310 stage over it ---------- */
   nav.classList.add('has-flow');
   const wrap = document.createElement('div');
   wrap.className = 'flow';
@@ -167,18 +170,26 @@ void main(){
   });
   wrap.append(cv, stage);
   nav.prepend(wrap);
-  links.forEach((l, i) => {
-    l.style.setProperty('--x', String(XS[i]));
-    l.title = l.textContent.trim();
-  });
+  links.forEach((l) => { l.title = l.textContent.trim(); });
   const strokes = icons.map((el) => [...el.querySelectorAll('[pathLength]')]);
 
   let K = 0.5;
   const DPR = Math.min(2, window.devicePixelRatio || 1);
   const layout = () => {
     K = window.innerWidth <= 1240 ? 0.44 : 0.5;
+    /* The room the header leaves between the logo and the button, less a gap on each side. */
+    const row = nav.parentElement, kids = [...row.children].filter((c) => c !== nav && c.offsetParent !== null);
+    const cs = getComputedStyle(row), flexGap = parseFloat(cs.columnGap) || 0; // the header's gap is the air beside the glass
+    const rowW = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const room = rowW - kids.reduce((n, c) => n + c.getBoundingClientRect().width, 0)
+      - kids.length * flexGap + 2 * 61 * K; // the nav box reaches 61 stage px past the glass, into the gaps (CSS margin)
+    W = Math.round(Math.max(1080, Math.min(1900, room / K)));
+    const step = (W - 2 * PAD) / 5; // first tab at PAD, last at W - PAD
+    XS = [0, 1, 2, 3, 4, 5].map((i) => Math.round(PAD + step * i));
+    links.forEach((l, i) => l.style.setProperty('--x', String(XS[i])));
     nav.style.setProperty('--flow-k', String(K));
-    cv.width = Math.round(1080 * K * DPR);
+    nav.style.setProperty('--flow-w', String(W));
+    cv.width = Math.round(W * K * DPR);
     cv.height = Math.round(CH * K * DPR);
   };
 
@@ -189,6 +200,7 @@ void main(){
     gl.uniform2f(U.uRes, cv.width, cv.height);
     gl.uniform1f(U.uDpr, DPR);
     gl.uniform1f(U.uK, K);
+    gl.uniform1f(U.uW, W);
     gl.uniform1f(U.uT, t);
     gl.uniform3f(U.uB, s.x, s.rise, s.sx);
     gl.uniform3fv(U.uAcc, s.acc);
