@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Draft page: not linked from the site and kept out of search until reviewed -->
+<meta name="robots" content="noindex, nofollow">
+<title>Media Wall Spatial Preview | Luxury Media Wall UAE</title>
+<meta name="description" content="Browse our made-to-measure media walls, TV walls and feature walls in Dubai, Abu Dhabi and Sharjah. Free site survey on WhatsApp.">
+<meta name="theme-color" content="#111111">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#111111; --paper:#f4f1ec; --sand:#d6b98c; --grey:#6b7280; --white:#ffffff;
+  --glass:rgba(255,255,255,.12); --line:rgba(255,255,255,.22);
+  --out:cubic-bezier(.16,1,.3,1);
+}
+html{background:var(--ink);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{background:none;border:0;cursor:pointer}
+
+/* stage with depth */
+.stage{position:relative;min-height:100vh;perspective:1400px;padding:2.5rem 1.5rem 5rem;display:flex;flex-direction:column;gap:2rem;max-width:1200px;margin:0 auto}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2rem 4rem -2rem rgba(0,0,0,.5)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.95rem}
+.wa{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.25rem;border-radius:999px;background:var(--sand);color:var(--ink);font-weight:600;font-size:.95rem}
+
+/* room tabs */
+.tabs{display:flex;gap:.5rem;padding:.5rem;border-radius:999px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;padding:.7rem 1.2rem;border-radius:999px;font-size:.95rem;white-space:nowrap;color:var(--white);opacity:.8;transition:background .4s,color .4s,opacity .4s}
+.tab:hover{opacity:1;background:rgba(255,255,255,.08)}
+.tab[aria-selected="true"]{background:var(--white);color:var(--ink);opacity:1}
+
+/* feature card with tilt */
+.feature{position:relative;border-radius:2rem;overflow:hidden;aspect-ratio:16/9;transform-style:preserve-3d;transition:transform .6s var(--out);will-change:transform}
+.feature .shot{position:absolute;inset:0;transition:opacity .7s var(--out)}
+.feature .shot.hide{opacity:0}
+.feature .caption{position:absolute;left:1.5rem;bottom:1.5rem;right:1.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.caption h1,.caption h2{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;letter-spacing:-.01em;line-height:1.15;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.caption p{margin-top:.4rem;color:rgba(255,255,255,.85);font-size:.98rem}
+.cta{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:999px;background:var(--white);color:var(--ink);font-weight:600;font-size:.95rem;white-space:nowrap}
+.cta.ghost{background:transparent;border:1px solid var(--white);color:var(--white)}
+
+/* thumbnails */
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem}
+.thumb{position:relative;aspect-ratio:4/3;border-radius:1.25rem;overflow:hidden;border:1px solid var(--line);transition:transform .5s var(--out),border-color .3s}
+.thumb:hover{transform:translateY(-4px)}
+.thumb[aria-current="true"]{border-color:var(--sand);box-shadow:0 0 0 2px var(--sand)}
+.thumb span{position:absolute;left:.6rem;bottom:.5rem;font-size:.8rem;padding:.25rem .6rem;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+
+/* info strip */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;padding:1.5rem;border-radius:1.75rem}
+.info h3{font-size:1rem;font-weight:600;margin-bottom:.35rem}
+.info p{font-size:.92rem;color:rgba(255,255,255,.75);line-height:1.5}
+
+footer{font-size:.85rem;color:rgba(255,255,255,.6);text-align:center;padding-top:1rem}
+
+/* entry motion */
+.reveal{animation:rise .9s var(--out) both}
+@keyframes rise{from{opacity:0;transform:translateY(1.5rem) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:640px){.feature{aspect-ratio:4/5}.cta{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <header class="reveal">
+    <div class="brand">Luxury Media Wall</div>
+    <a class="wa" href="https://wa.me/971567185313" rel="noopener">WhatsApp +971 56 718 5313</a>
+  </header>
+
+  <nav class="tabs glass reveal" role="tablist" aria-label="Project galleries" id="tabs"></nav>
+
+  <section class="feature reveal" id="feature" aria-live="polite">
+    <div class="shot" id="shotA"><img id="imgA" alt=""></div>
+    <div class="shot hide" id="shotB"><img id="imgB" alt=""></div>
+    <div class="caption">
+      <div>
+        <h2 id="ftitle"></h2>
+        <p id="fdesc"></p>
+      </div>
+      <a class="cta" id="fcta" href="https://wa.me/971567185313" rel="noopener">Book a free site survey</a>
+    </div>
+  </section>
+
+  <section class="thumbs reveal" id="thumbs" aria-label="Projects"></section>
+
+  <section class="info glass reveal">
+    <div><h3>Made to measure</h3><p>Designed around your wall, your TV and your storage. Fitted by our own team.</p></div>
+    <div><h3>Materials</h3><p>Wood slats, walnut, stone and glass, with concealed cable routing.</p></div>
+    <div><h3>Areas we cover</h3><p>Dubai, Abu Dhabi and Sharjah.</p></div>
+    <div><h3>Free site survey</h3><p>We measure the wall and bring material samples to your home.</p></div>
+  </section>
+
+  <footer>&copy; Luxury Media Wall. Photographs are of completed projects.</footer>
+</main>
+
+<script>
+// Only real completed-project photos from this site's assets.
+const PROJECTS = [
+  {id:'real-01-living-media-wall', tab:'Living room', title:'Living room media wall', desc:'Made-to-measure media wall with concealed storage and cable routing.'},
+  {id:'real-02-bedroom-feature-wall', tab:'Bedroom', title:'Bedroom feature wall', desc:'Vertical wood slats and cream panels framing the bed, with built-in storage on each side.'},
+  {id:'real-03-entrance-wood-mosaic', tab:'Entrance', title:'Entrance wood mosaic', desc:'Wood mosaic feature wall for the entrance.'},
+  {id:'real-04-walk-in-wardrobe', tab:'Wardrobe', title:'Walk-in wardrobe', desc:'Built-in wardrobe with fitted lighting and storage.'},
+  {id:'real-05-bedroom-tv-wall', tab:'TV wall', title:'Bedroom TV wall', desc:'Floating TV wall with concealed wiring.'},
+  {id:'real-06-mirror-console', tab:'Console', title:'Mirror console', desc:'Mirror and console wall with clean lines.'},
+  {id:'real-07-walnut-media-wall', tab:'Walnut', title:'Walnut media wall', desc:'Walnut media wall with floating cabinetry.'},
+  {id:'real-08-glass-display-media-wall', tab:'Glass display', title:'Glass display media wall', desc:'Glass display media wall with lit shelving.'},
+  {id:'real-09-walnut-media-wall-side', tab:'Walnut side', title:'Walnut media wall, side view', desc:'Side view of the walnut media wall.'}
+];
+const tabs=document.getElementById('tabs'), thumbs=document.getElementById('thumbs');
+const feature=document.getElementById('feature');
+const A={s:document.getElementById('shotA'),i:document.getElementById('imgA')};
+const B={s:document.getElementById('shotB'),i:document.getElementById('imgB')};
+let current=0, front=A;
+
+function src(id,w){return `../assets/img/${id}-${w}.jpg`}
+function show(idx){
+  current=idx; const p=PROJECTS[idx];
+  const back=front===A?B:A;
+  back.i.src=src(p.id,1400); back.i.alt=p.title;
+  back.s.classList.remove('hide'); front.s.classList.add('hide');
+  front=back;
+  document.getElementById('ftitle').textContent=p.title;
+  document.getElementById('fdesc').textContent=p.desc;
+  [...tabs.children].forEach((t,i)=>t.setAttribute('aria-selected',i===idx));
+  [...thumbs.children].forEach((t,i)=>t.setAttribute('aria-current',i===idx));
+}
+PROJECTS.forEach((p,i)=>{
+  const b=document.createElement('button');
+  b.className='tab'; b.setAttribute('role','tab'); b.textContent=p.tab;
+  b.onclick=()=>show(i); tabs.appendChild(b);
+
+  const t=document.createElement('button');
+  t.className='thumb'; t.setAttribute('aria-label',p.title);
+  const im=document.createElement('img'); im.src=src(p.id,480); im.alt=''; im.loading='lazy';
+  const s=document.createElement('span'); s.textContent=p.tab;
+  t.append(im,s); t.onclick=()=>show(i); thumbs.appendChild(t);
+});
+A.i.src=src(PROJECTS[0].id,1400); A.i.alt=PROJECTS[0].title;
+show(0);
+
+// Gentle depth on hover; off for touch and reduced motion.
+const canTilt=matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches;
+if(canTilt){
+  feature.addEventListener('pointermove',e=>{
+    const r=feature.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    feature.style.transform=`rotateY(${x*6}deg) rotateX(${-y*5}deg)`;
+  });
+  feature.addEventListener('pointerleave',()=>feature.style.transform='');
+}
+</script>
+</body>
+</html>
