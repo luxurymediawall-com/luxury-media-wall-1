@@ -956,6 +956,8 @@
 
 /* ============================== CONTACT ================================= */
 .contact { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+.contact-map { grid-column: 1 / -1; border-radius: 14px; overflow: hidden; }
+.contact-map iframe { display: block; width: 100%; min-height: 280px; }
 
 .contact__card { border: 1px solid var(--line); padding: clamp(1.6rem, 2.6vw, 2.3rem); background: var(--white); }
 .contact__card + .contact__card { margin-top: 1rem; }
