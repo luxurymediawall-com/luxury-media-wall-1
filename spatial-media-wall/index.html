@@ -37,7 +37,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:1rem;fl
 .tab[aria-selected="true"]{background:var(--white);color:var(--ink);opacity:1}
 
 /* feature card with tilt */
-.feature{position:relative;border-radius:2rem;overflow:hidden;aspect-ratio:16/9;transform-style:preserve-3d;transition:transform .6s var(--out);will-change:transform}
+/* full-bleed hero: spans the whole viewport width, edge to edge */
+.feature{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:88vh;min-height:480px;border-radius:0;overflow:hidden;transform-style:preserve-3d;transition:transform .6s var(--out);will-change:transform}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.7) 100%);pointer-events:none}
+.feature .caption{z-index:1}
 .feature .shot{position:absolute;inset:0;transition:opacity .7s var(--out)}
 .feature .shot.hide{opacity:0}
 .feature .caption{position:absolute;left:1.5rem;bottom:1.5rem;right:1.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
@@ -64,7 +67,13 @@ footer{font-size:.85rem;color:rgba(255,255,255,.6);text-align:center;padding-top
 .reveal{animation:rise .9s var(--out) both}
 @keyframes rise{from{opacity:0;transform:translateY(1.5rem) scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:640px){.feature{aspect-ratio:4/5}.cta{width:100%;justify-content:center}}
+@media (max-width:640px){
+  .stage{gap:1.25rem;padding-top:1.5rem}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .feature{height:64svh;min-height:420px}
+  .caption{left:1.25rem;right:1.25rem;bottom:1.25rem}
+  .cta{width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
