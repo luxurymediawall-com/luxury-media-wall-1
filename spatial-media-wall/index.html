@@ -39,7 +39,19 @@ header{display:flex;align-items:center;justify-content:space-between;gap:1rem;fl
 /* feature card with tilt */
 /* full-bleed hero: spans the whole viewport width, edge to edge */
 .feature{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:88vh;min-height:480px;border-radius:0;overflow:hidden;transform-style:preserve-3d;transition:transform .6s var(--out);will-change:transform}
-.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.7) 100%);pointer-events:none}
+/* low-key lighting: the room falls off into shadow, with a warm pool of light on the wall */
+.feature::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%,rgba(214,185,140,.10) 0%,rgba(214,185,140,0) 70%),
+    radial-gradient(ellipse 120% 100% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.65) 100%),
+    linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.85) 100%)}
+.feature .scene-type{position:absolute;z-index:1;top:clamp(1.25rem,4vw,2.5rem);left:clamp(1.25rem,4vw,2.5rem);margin:0;font-size:clamp(1.9rem,9vw,7.5rem);font-weight:700;letter-spacing:-.03em;white-space:nowrap;line-height:.95;color:rgba(255,255,255,.9);mix-blend-mode:overlay;text-shadow:0 4px 30px rgba(0,0,0,.35);pointer-events:none;text-transform:uppercase}
+.feature .shot img{filter:brightness(.82) contrast(1.08) saturate(.92)}
+/* depth of field: the centre of the wall stays sharp, the edges soften out of focus */
+.feature .shot::after{content:"";position:absolute;inset:0;pointer-events:none;
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  -webkit-mask-image:radial-gradient(ellipse 40% 44% at 50% 46%,transparent 55%,#000 100%);
+  mask-image:radial-gradient(ellipse 40% 44% at 50% 46%,transparent 55%,#000 100%)}
 .feature .caption{z-index:1}
 .feature .shot{position:absolute;inset:0;transition:opacity .7s var(--out)}
 .feature .shot.hide{opacity:0}
@@ -88,6 +100,7 @@ footer{font-size:.85rem;color:rgba(255,255,255,.6);text-align:center;padding-top
   <section class="feature reveal" id="feature" aria-live="polite">
     <div class="shot" id="shotA"><img id="imgA" alt=""></div>
     <div class="shot hide" id="shotB"><img id="imgB" alt=""></div>
+    <p class="scene-type" aria-hidden="true">Made to measure</p>
     <div class="caption">
       <div>
         <h2 id="ftitle"></h2>
