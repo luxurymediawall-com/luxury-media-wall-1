@@ -745,12 +745,12 @@ const PROCESS = [
    (assets/img/material-*-480/900/1400.jpg). Order alternates stone and
    timber so neighbouring cards never look alike.                          */
 const MATERIALS = [
+  { name: 'Smoked Oak Veneer',       img: 'assets/img/material-smoked-oak',       use: 'Cabinet fronts',      desc: 'Dark smoked oak with a deep, open grain and a matt finish.' },
   { name: 'Calacatta Marble',        img: 'assets/img/material-calacatta-marble', use: 'TV feature panel',    desc: 'High-gloss Calacatta panel with soft grey veining that brightens the whole room.' },
   { name: 'Natural Oak Fluted',      img: 'assets/img/material-oak-fluted',       use: 'Feature walls',       desc: 'Precision-milled oak flutes that add rhythm and soften the acoustics.' },
   { name: 'Roman Travertine',        img: 'assets/img/material-travertine',       use: 'Full walls',          desc: 'Natural beige travertine with an honest, open pore structure.' },
   { name: 'Walnut Fluted',           img: 'assets/img/material-walnut-fluted',    use: 'Statement panelling', desc: 'Deep walnut slats in a satin finish for a warm, architectural wall.' },
   { name: 'Calacatta Gold',          img: 'assets/img/material-calacatta-gold',   use: 'Full media walls',    desc: 'Warm white slab with gold-toned veining, made for walnut and LED shelving.' },
-  { name: 'Smoked Oak Veneer',       img: 'assets/img/material-smoked-oak',       use: 'Cabinet fronts',      desc: 'Dark smoked oak with a deep, open grain and a matt finish.' },
   { name: 'Charcoal Stone',          img: 'assets/img/material-charcoal-stone',   use: 'Dramatic schemes',    desc: 'Matt charcoal stone with a split-face texture that comes alive under grazing light.' },
   { name: 'Matte White Fluted',      img: 'assets/img/material-white-fluted',     use: 'Minimal interiors',   desc: 'Clean white flutes lifted by a concealed LED wash from above.' },
   { name: 'Microcement',             img: 'assets/img/material-microcement',      use: 'Joint-free walls',    desc: 'Seamless light-grey microcement with a smooth, tactile surface.' },
