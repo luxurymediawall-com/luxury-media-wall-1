@@ -821,3 +821,25 @@ body { background: transparent; }
 }
 .section.on-dark { isolation: isolate; overflow: hidden; }
 .section.on-dark > *:not(.silk--band) { position: relative; z-index: 1; }
+
+/* ===================== SITE-WIDE VIDEO GROUND ======================
+   The film replaces the silk canvas as the ground of every page. It sits
+   behind everything; the ivory veil keeps the type legible. Pages that do
+   not use it are unaffected, because every rule is gated on .site-bg. */
+.site-bg {
+  position: fixed; inset: 0; z-index: -3; overflow: hidden;
+  background: var(--ink); pointer-events: none;
+}
+.site-bg__video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 46%;
+}
+body:has(> .site-bg) .silk-veil { background: rgba(245, 242, 236, .74); }
+body:has(> .site-bg) .bg-ivory,
+body:has(> .site-bg) .bg-white { background: transparent; }
+
+/* Poster only for reduced motion and small screens */
+@media (prefers-reduced-motion: reduce), (max-width: 720px) {
+  .site-bg__video { display: none; }
+  .site-bg { background: var(--ink) url("../video/bg-poster.jpg") center / cover no-repeat; }
+}
