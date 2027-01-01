@@ -834,7 +834,12 @@ body { background: transparent; }
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 46%;
 }
-body:has(> .site-bg) .silk-veil { background: rgba(245, 242, 236, .74); }
+/* The veil lives inside the video layer, so every page gets it. */
+.site-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(245, 242, 236, .86);
+}
+body:has(> .site-bg) .silk-veil { background: transparent; }
 body:has(> .site-bg) .bg-ivory,
 body:has(> .site-bg) .bg-white { background: transparent; }
 
